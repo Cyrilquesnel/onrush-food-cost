@@ -45,6 +45,7 @@
       </form>
       <aside class="panel results" aria-labelledby="results-title">
         <p class="eyebrow">LE RÉSULTAT</p><h2 id="results-title">Votre coût, par portion.</h2>
+        <p id="print-heading" class="print-heading" hidden></p>
         <div id="empty-results" class="empty-results"><span aria-hidden="true">↗</span><p>Complétez votre recette, puis lancez le calcul.</p></div>
         <div id="results-content" hidden>
           <div class="main-result"><span>Coût matière par portion</span><strong id="portion-cost"></strong><span>HT / portion</span></div>
@@ -54,8 +55,9 @@
           <p id="zero-note" class="warning-note" hidden>Un prix d’achat est nul. Vérifiez qu’il est intentionnel.</p>
           <div class="breakdown"><h3>Le détail des ingrédients</h3><ul id="cost-breakdown"></ul><small>Le total utilise les valeurs complètes, avant arrondi d’affichage.</small></div>
           <p class="result-note">La marge matière ne tient pas compte des autres charges du restaurant.</p>
+          <button id="export-pdf" type="button" class="secondary-button">Télécharger ma fiche technique en PDF <span aria-hidden="true">↓</span></button>
           <button id="export-csv" type="button" class="secondary-button">Exporter mon calcul en CSV <span aria-hidden="true">↓</span></button>
-          <p class="fine-print">Export local, valeurs finales à 6 décimales. Aucun envoi de votre recette.</p>
+          <p class="fine-print">Exports locaux, générés dans votre navigateur. Aucun envoi de votre recette. Pour le PDF, choisissez « Enregistrer au format PDF » dans la fenêtre d’impression.</p>
         </div>
         <div class="resource-card"><p>Pour suivre toute votre carte</p><a id="onrush-resource" href="https://onrush.fr/ressources/template-food-cost?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=outil_food_cost_202610&amp;utm_content=calculateur">Découvrir le modèle food cost Onrush <span aria-hidden="true">↗</span></a></div>
       </aside>
