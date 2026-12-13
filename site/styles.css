@@ -6,3 +6,6 @@
 a{color:var(--sc-blue-france)}.brand{color:var(--sc-navy)}.primary-button:hover{background:var(--sc-marine)}.results a{color:var(--sc-blue-on-dark)}.results :focus-visible{outline-color:var(--sc-blue-on-dark)}.secondary-button{background:var(--sc-surface);color:var(--sc-marine);border-color:var(--sc-surface)}.secondary-button:hover{background:var(--sc-surface-high)}.intro-copy,.method-copy p,.privacy p,.privacy li{color:var(--sc-text-body)}
 
 h1{font-weight:900}h2{font-weight:800}h3{font-weight:700}.main-result strong{font-weight:900}
+.print-heading{display:none}
+#export-pdf{margin-bottom:10px}
+@media print{#export-pdf{display:none!important}.print-heading{display:block;font-size:13px;font-weight:700;margin:0 0 18px;padding-bottom:12px;border-bottom:2px solid var(--sc-marine)}.results{border:0;border-radius:0;padding:0}.breakdown li{border-bottom:1px solid var(--line);padding-bottom:6px}}
