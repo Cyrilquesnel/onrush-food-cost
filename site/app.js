@@ -138,6 +138,10 @@ function showErrors(errors) {
 }
 
 function render(r) {
+  const recipeName = $('recipe-name').value.trim();
+  const today = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  $('print-heading').textContent = `${recipeName ? `Fiche technique — ${recipeName}` : 'Fiche technique'} · ${today} · Calculateur Onrush`;
+  $('print-heading').hidden = false;
   $('portion-cost').textContent = `${formatDecimal(r.portionCost)} €`;
   $('recipe-cost').textContent = `${formatDecimal(r.recipeCost)} € HT`;
   for (const id of ['food-cost-row', 'margin-row', 'margin-percent-row']) $(id).hidden = !r.salePrice;
@@ -178,6 +182,15 @@ $('clear').addEventListener('click', () => {
   load({ recipeName: '', portions: '', salePrice: '', ingredients: [{}] });
   $('empty-results').querySelector('p').textContent = 'Complétez votre recette, puis lancez le calcul.';
   $('recipe-name').focus(); $('status').textContent = 'Les saisies ont été effacées.';
+});
+$('export-pdf').addEventListener('click', () => {
+  if (!result) return;
+  const recipeName = $('recipe-name').value.trim();
+  const previousTitle = document.title;
+  document.title = recipeName ? `Fiche technique — ${recipeName} — Onrush` : 'Fiche technique — Onrush';
+  $('status').textContent = 'Choisissez « Enregistrer au format PDF » dans la fenêtre d’impression. Aucune recette envoyée à Onrush.';
+  window.print();
+  document.title = previousTitle;
 });
 $('export-csv').addEventListener('click', () => {
   if (!result) return;
