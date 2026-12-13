@@ -12,3 +12,13 @@ h1{font-weight:900}h2{font-weight:800}h3{font-weight:700}.main-result strong{fon
 @media print{.results .fine-print{display:none!important}}
 @page{margin:18mm}
 @media print{body{padding:0}.results{padding:0}}
+
+.capture-card{padding-top:22px;margin-top:24px;border-top:1px solid var(--sc-border-on-dark)}
+.capture-card h3{font-size:15px}
+.capture-card p{font-size:12px;color:var(--sc-text-on-dark);line-height:1.6}
+.capture-card label{display:block;font-size:12px;font-weight:700;margin:12px 0 6px}
+.capture-card input[type=email]{margin-bottom:4px}
+.capture-consent{display:flex;gap:8px;align-items:flex-start;font-weight:400!important;line-height:1.5;color:var(--sc-text-on-dark)}
+.capture-consent input{width:auto;min-height:auto;margin-top:2px;flex-shrink:0}
+#capture-submit{margin-top:12px}
+@media print{.capture-card{display:none!important}}
