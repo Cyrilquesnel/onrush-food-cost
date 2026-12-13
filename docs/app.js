@@ -206,4 +206,29 @@ $('export-csv').addEventListener('click', () => {
   }
 });
 
+
+$('capture-submit').addEventListener('click', async () => {
+  const email = $('capture-email').value.trim();
+  const consent = $('capture-consent').checked;
+  const status = $('capture-status');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = 'Saisissez une adresse e-mail valide.'; $('capture-email').focus(); return; }
+  $('capture-submit').disabled = true;
+  status.textContent = 'Envoi en cours…';
+  try {
+    const response = await fetch('https://www.guide-foodtruck.com/api/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, magnetSlug: 'fiche-technique-onrush', marketingConsent: consent, consentVersion: 'gft-2026-10-26-v2', sourceUrl: location.href }),
+    });
+    const data = await response.json().catch(() => ({}));
+    status.textContent = response.ok && data.ok
+      ? 'C’est envoyé. Vérifiez votre boîte e-mail, le modèle arrive dans quelques minutes.'
+      : (data.message || 'L’envoi n’a pas abouti. Réessayez dans quelques minutes.');
+  } catch {
+    status.textContent = 'L’envoi n’a pas abouti. Vérifiez votre connexion puis réessayez.';
+  } finally {
+    $('capture-submit').disabled = false;
+  }
+});
+
 load(exampleRecipe(), true); calculate(false);

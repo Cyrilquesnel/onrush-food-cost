@@ -59,6 +59,15 @@
           <button id="export-csv" type="button" class="secondary-button">Exporter mon calcul en CSV <span aria-hidden="true">↓</span></button>
           <p class="fine-print">Exports locaux, générés dans votre navigateur. Aucun envoi de votre recette. Pour le PDF, choisissez « Enregistrer au format PDF » dans la fenêtre d’impression.</p>
         </div>
+          <div class="capture-card">
+            <h3>Le modèle complet, par e-mail</h3>
+            <p>Recevez le modèle Google Sheets coût matière et food cost pour suivre toutes vos recettes. Votre calcul ci-dessus reste dans votre navigateur.</p>
+            <label for="capture-email">Votre e-mail</label>
+            <input id="capture-email" type="email" autocomplete="email" placeholder="vous@restaurant.fr">
+            <label class="capture-consent"><input id="capture-consent" type="checkbox"> Oui, je souhaite recevoir par email les conseils, nouvelles ressources et offres de Guide Food Truck. Si je demande une ressource, le suivi commence par trois emails. Je peux me désinscrire à tout moment.</label>
+            <button id="capture-submit" type="button" class="secondary-button">Recevoir le modèle gratuit <span aria-hidden="true">→</span></button>
+            <p id="capture-status" class="fine-print" role="status" aria-live="polite"></p>
+          </div>
         <div class="resource-card"><p>Pour suivre toute votre carte</p><a id="onrush-resource" href="https://onrush.fr/ressources/template-food-cost?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=outil_food_cost_202610&amp;utm_content=calculateur">Découvrir le modèle food cost Onrush <span aria-hidden="true">↗</span></a></div>
       </aside>
     </div>
