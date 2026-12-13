@@ -9,3 +9,6 @@ h1{font-weight:900}h2{font-weight:800}h3{font-weight:700}.main-result strong{fon
 .print-heading{display:none}
 #export-pdf{margin-bottom:10px}
 @media print{#export-pdf{display:none!important}.print-heading{display:block;font-size:13px;font-weight:700;margin:0 0 18px;padding-bottom:12px;border-bottom:2px solid var(--sc-marine)}.results{border:0;border-radius:0;padding:0}.breakdown li{border-bottom:1px solid var(--line);padding-bottom:6px}}
+@media print{.results .fine-print{display:none!important}}
+@page{margin:18mm}
+@media print{body{padding:0}.results{padding:0}}
